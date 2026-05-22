@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<title>Simon IELTS Writing — 萬用框架</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --green: #2e4a2a;
+    --green-deep: #243a21;
+    --green-lite: #3a5a36;
+    --pink: #e89cb1;
+    --pink-deep: #d27e96;
+    --cream: #efe7d4;
+    --cream-2: #e6dcc4;
+    --ink: #1a1a17;
+    --serif: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html, body { margin: 0; padding: 0; background: #111; }
+  deck-stage { font-family: var(--serif); color: var(--ink); }
+
+  /* ===== BASE SLIDE ===== */
+  section {
+    box-sizing: border-box; width: 1920px; height: 1080px;
+    padding: 96px 120px; background: var(--cream); color: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .label {
+    font-family: var(--mono); font-size: 26px;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ===== ANIMATIONS (from frontend-slides) ===== */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .visible .reveal { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.05s; } .reveal.d2 { transition-delay: 0.15s; }
+  .reveal.d3 { transition-delay: 0.25s; } .reveal.d4 { transition-delay: 0.35s; }
+  .reveal.d5 { transition-delay: 0.45s; } .reveal.d6 { transition-delay: 0.55s; }
+
+  .reveal-scale {
+    opacity: 0; transform: scale(0.92);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+  .visible .reveal-scale { opacity: 1; transform: scale(1); }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim-up { animation: fadeInUp 0.7s var(--ease-out) forwards; opacity: 0; }
+  .anim-up.a1 { animation-delay: 0.05s; } .anim-up.a2 { animation-delay: 0.15s; }
+  .anim-up.a3 { animation-delay: 0.25s; } .anim-up.a4 { animation-delay: 0.35s; }
+  .anim-up.a5 { animation-delay: 0.45s; } .anim-up.a6 { animation-delay: 0.55s; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: var(--green); color: var(--pink); padding: 100px 140px;
+  }
+  .cover .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .cover .topbar .label { color: var(--pink); }
+  .cover .mark {
+    width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 28px; letter-spacing: 0.1em; font-weight: 500;
+  }
+  .cover h1 {
+    font-weight: 500; font-size: 190px; line-height: 0.92; letter-spacing: -0.02em;
+    margin: 40px 0 0 0;
+  }
+  .cover .subtitle {
+    font-size: 44px; color: var(--cream); margin-top: 28px; font-weight: 400;
+  }
+  .cover .footline {
+    position: absolute; bottom: 80px; left: 140px; right: 140px;
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 28px; color: var(--pink);
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ===== AGENDA ===== */
+  .agenda {
+    background: var(--cream); padding: 90px 120px;
+    display: grid; grid-template-rows: auto 1fr; gap: 36px;
+  }
+  .agenda .head { display: flex; justify-content: space-between; align-items: baseline; gap: 40px; }
+  .agenda h2 {
+    font-weight: 500; font-size: 96px; line-height: 0.96;
+    letter-spacing: -0.02em; color: var(--green); margin: 0; white-space: nowrap;
+  }
+  .agenda .head .label { color: var(--green); white-space: nowrap; }
+  .agenda-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr; gap: 24px;
+  }
+  .topic {
+    border-radius: 6px; padding: 40px 40px 36px;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 0;
+  }
+  .topic.t-green { background: var(--green); color: var(--pink); grid-row: span 2; }
+  .topic.t-pink { background: var(--pink); color: var(--green-deep); }
+  .topic.t-greenLite { background: var(--green-lite); color: var(--pink); }
+  .topic.t-cream { background: var(--cream-2); color: var(--green); border: 2px solid var(--green); }
+  .topic .num { font-family: var(--mono); font-size: 26px; letter-spacing: 0.14em; font-weight: 500; }
+  .topic h3 {
+    font-weight: 500; font-size: 56px; line-height: 0.98;
+    letter-spacing: -0.01em; margin: 28px 0 0 0;
+  }
+  .topic.t-green h3 { font-size: 84px; }
+  .topic .foot {
+    font-family: var(--mono); font-size: 24px; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500; margin-top: 20px;
+  }
+  .topic .detail {
+    font-size: 26px; line-height: 1.4; margin-top: 16px; font-weight: 400; opacity: 0.85;
+  }
+
+  /* ===== STATEMENT ===== */
+  .statement {
+    background: var(--pink); color: var(--green-deep);
+    padding: 130px 160px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .statement .label { color: var(--green-deep); }
+  .statement blockquote {
+    margin: 48px 0 0 0; font-weight: 500; font-size: 130px;
+    line-height: 1.02; letter-spacing: -0.02em; max-width: 1560px;
+  }
+  .statement .attrib {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 60px; font-family: var(--mono); font-size: 26px;
+    text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; gap: 60px;
+  }
+  .statement .attrib .name {
+    font-family: var(--serif); font-size: 44px; text-transform: none;
+    letter-spacing: 0; font-weight: 600;
+  }
+
+  /* ===== TWO COLUMN ===== */
+  .two-col {
+    background: var(--cream); display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: stretch; padding: 100px 120px;
+  }
+  .col-card {
+    display: flex; flex-direction: column; border-radius: 6px; padding: 60px 50px;
+  }
+  .col-card.left  { background: var(--pink); color: var(--green-deep); }
+  .col-card.right { background: var(--green); color: var(--cream); }
+  .col-card .eyebrow {
+    font-family: var(--mono); font-size: 24px; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500; margin-bottom: 24px;
+  }
+  .col-card.left .eyebrow  { color: var(--green-deep); }
+  .col-card.right .eyebrow { color: var(--pink); }
+  .col-card h3 {
+    font-weight: 500; font-size: 64px; line-height: 0.96;
+    letter-spacing: -0.02em; margin: 0 0 30px 0;
+  }
+  .col-card .steps { font-size: 28px; line-height: 1.65; font-weight: 400; }
+  .col-card .steps .sn {
+    font-family: var(--mono); font-size: 20px; letter-spacing: 0.1em; opacity: 0.7; margin-right: 10px;
+  }
+
+  /* ===== FRAMEWORK 4-STEP ===== */
+  .framework { background: var(--cream); padding: 90px 120px; }
+  .framework .head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
+  }
+  .framework .head .label { color: var(--green); white-space: nowrap; }
+  .framework h2 {
+    font-weight: 500; font-size: 84px; line-height: 0.96;
+    letter-spacing: -0.02em; color: var(--green); margin: 20px 0 0 0; max-width: 1500px;
+  }
+  .flow {
+    margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; align-items: stretch;
+  }
+  .flow.col3 { grid-template-columns: repeat(3, 1fr); }
+  .step {
+    border-radius: 8px; padding: 36px 28px 28px; display: flex; flex-direction: column;
+    min-height: 440px; border: 2.5px solid var(--green);
+    background: var(--cream); color: var(--green);
+  }
+  .step.fill     { background: var(--green); color: var(--pink); border-color: var(--green); }
+  .step.pinkfill { background: var(--pink); color: var(--green-deep); border-color: var(--pink-deep); }
+  .step .num {
+    font-family: var(--mono); font-size: 22px; letter-spacing: 0.16em; font-weight: 500;
+  }
+  .step h3 {
+    font-size: 52px; line-height: 0.96; letter-spacing: -0.01em;
+    font-weight: 500; margin: 20px 0 20px 0;
+  }
+  .step p { font-size: 24px; line-height: 1.34; margin: 0; font-weight: 400; }
+  .step .marker {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 20px; border-top: 2px solid currentColor;
+    font-family: var(--mono); font-size: 20px; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ===== TABLE STYLE ===== */
+  .table-slide { background: var(--cream); padding: 90px 120px; }
+  .table-slide h2 {
+    font-weight: 500; font-size: 84px; line-height: 0.96;
+    letter-spacing: -0.02em; color: var(--green); margin: 0 0 50px 0;
+  }
+  .table-slide .label-row {
+    font-family: var(--mono); font-size: 24px; letter-spacing: 0.14em;
+    color: var(--green); margin-bottom: 12px;
+  }
+  .big-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 28px; line-height: 1.5;
+  }
+  .big-table th {
+    text-align: left; font-family: var(--mono); font-size: 22px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--green);
+    padding: 16px 20px 16px 0; border-bottom: 3px solid var(--green); font-weight: 500;
+  }
+  .big-table td {
+    padding: 14px 20px 14px 0; border-bottom: 1px solid var(--cream-2);
+    vertical-align: top;
+  }
+  .big-table .highlight { color: var(--green); font-weight: 600; }
+
+  /* ===== STATS ===== */
+  .stats { background: var(--green); color: var(--cream); padding: 100px 120px; }
+  .stats .head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
+  }
+  .stats .head .label { color: var(--pink); white-space: nowrap; }
+  .stats h2 {
+    font-weight: 500; font-size: 72px; line-height: 0.98;
+    letter-spacing: -0.02em; color: var(--cream); margin: 18px 0 0 0; max-width: 1400px;
+  }
+  .kpi-row {
+    margin-top: 70px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 50px; border-top: 2px solid var(--pink); padding-top: 50px;
+  }
+  .kpi { display: flex; flex-direction: column; gap: 14px; }
+  .kpi .tag {
+    font-family: var(--mono); font-size: 24px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--pink); font-weight: 500;
+  }
+  .kpi .big {
+    font-size: 180px; line-height: 0.92; letter-spacing: -0.03em;
+    color: var(--pink); font-weight: 500;
+  }
+  .kpi .big .unit { font-size: 90px; color: var(--cream); margin-left: 4px; }
+  .kpi .desc {
+    font-size: 28px; line-height: 1.32; color: var(--cream); margin: 8px 0 0 0; font-weight: 400;
+  }
+
+  /* ===== MNEMONIC / SUMMARY ===== */
+  .mnemonic { background: var(--green); color: var(--cream); padding: 100px 140px; }
+  .mnemonic .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .mnemonic .topbar .label { color: var(--pink); }
+  .mnemonic h2 {
+    font-weight: 500; font-size: 140px; line-height: 0.94;
+    letter-spacing: -0.02em; color: var(--pink); margin: 40px 0 0 0;
+  }
+  .mnemonic .grid-cols {
+    margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 50px; border-top: 2px solid var(--pink); padding-top: 36px;
+  }
+  .mnemonic .grid-cols h4 {
+    font-family: var(--mono); font-size: 26px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--pink); margin: 0 0 18px 0; font-weight: 500;
+  }
+  .mnemonic .grid-cols .chant {
+    font-size: 32px; line-height: 1.55; margin: 0; color: var(--cream); font-weight: 400;
+  }
+</style>
+</head>
+<body>
+
+<deck-stage aspect="1920/1080" no-rail>
+
+<!-- ===== 01 COVER ===== -->
+<section class="cover" data-screen-label="01 Cover">
+  <div class="topbar">
+    <span class="label anim-up a1">IELTS Writing Framework</span>
+    <div class="mark anim-up a2">S</div>
+  </div>
+  <h1 class="anim-up a3">Simon<br/>雅思寫作<br/>萬用框架</h1>
+  <div class="subtitle anim-up a4">Task 2 四題型 · Task 1 六圖型 · 地圖三子類 · 考場口訣</div>
+  <div class="footline anim-up a5">
+    <span>Based on 20 worksheets + 95 sample essays</span>
+    <span>2026</span>
+  </div>
+</section>
+
+<!-- ===== 02 AGENDA ===== -->
+<section class="agenda" data-screen-label="02 Agenda">
+  <div class="head">
+    <h2 class="anim-up a1">Contents.</h2>
+    <span class="label anim-up a2">五部分 &middot; 15 頁記憶卡</span>
+  </div>
+  <div class="agenda-grid">
+    <div class="topic t-green anim-up a3">
+      <div>
+        <div class="num">Part 01</div>
+        <h3>Task 2<br/>大作文</h3>
+        <div class="detail">四題型模板 · 兩種Body寫法 · 萬用句型庫 · 立場選擇策略</div>
+      </div>
+      <div class="foot">2-5-5-1 骨架</div>
+    </div>
+    <div class="topic t-pink anim-up a4">
+      <div><div class="num">Part 02</div><h3>Task 1<br/>小作文</h3></div>
+      <div class="foot">1-2-5-5 骨架</div>
+    </div>
+    <div class="topic t-cream anim-up a5">
+      <div><div class="num">Part 03</div><h3>地圖題<br/>專題</h3></div>
+      <div class="foot">3 子類型</div>
+    </div>
+    <div class="topic t-greenLite anim-up a5">
+      <div><div class="num">Part 04</div><h3>考場<br/>時間戰術</h3></div>
+      <div class="foot">40 + 20 min</div>
+    </div>
+    <div class="topic t-pink anim-up a6">
+      <div><div class="num">Part 05</div><h3>核心口訣<br/>一頁紙</h3></div>
+      <div class="foot">Memory Hook</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 CORE FORMULA: 2-5-5-1 ===== -->
+<section class="statement" data-screen-label="03 Task 2 Core">
+  <div class="anim-up a1">
+    <span class="label">Task 2 · 所有題型通用骨架</span>
+    <blockquote>2 · 5 · 5 · 1</blockquote>
+  </div>
+  <div class="attrib anim-up a3">
+    <div>
+      <div class="name">Intro 2 句 + Body 5 句 + Body 5 句 + Conclusion 1 句</div>
+      <div>共 13 句 · 250-280 字 · 40 分鐘</div>
+    </div>
+    <div>改寫→表明立場→展開→展開→改寫收尾</div>
+  </div>
+</section>
+
+<!-- ===== 04 TASK 2 FOUR TYPES ===== -->
+<section class="framework" data-screen-label="04 Task 2 Types">
+  <div class="head">
+    <span class="label anim-up a1">Task 2 · 四題型判別</span>
+    <span class="label anim-up a2">看題目最後一句</span>
+  </div>
+  <h2 class="anim-up a2">一眼判斷<br/>題型.</h2>
+  <div class="flow">
+    <div class="step fill anim-up a3">
+      <div class="num">Type 01</div>
+      <h3>Opinion</h3>
+      <p>To what extent do you agree or disagree?</p>
+      <p style="margin-top:12px">三種立場：完全同意 / 完全不同意 / 部分同意</p>
+      <div class="marker"><span>Intro 表明立場</span><span>2-5-5-1</span></div>
+    </div>
+    <div class="step pinkfill anim-up a4">
+      <div class="num">Type 02</div>
+      <h3>Discussion</h3>
+      <p>Discuss both views and give your own opinion.</p>
+      <p style="margin-top:12px">While [A]..., I believe [B] is more...</p>
+      <div class="marker"><span>On the one hand</span><span>On the other hand</span></div>
+    </div>
+    <div class="step anim-up a5">
+      <div class="num">Type 03</div>
+      <h3>Problem &amp; Solution</h3>
+      <p>What are the causes? What solutions can you suggest?</p>
+      <p style="margin-top:12px">Body1=原因(B3點) Body2=方案(B3點)</p>
+      <div class="marker"><span>Firstly Secondly Finally</span><span>原因→方案</span></div>
+    </div>
+    <div class="step anim-up a6">
+      <div class="num">Type 04</div>
+      <h3>Two-Part<br/>Question</h3>
+      <p>題目有兩個問號，各問一個獨立問題</p>
+      <p style="margin-top:12px">Body1→回答Q1 Body2→回答Q2</p>
+      <div class="marker"><span>Intro 點到兩問</span><span>各一段</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 OPINION + DISCUSSION DETAIL ===== -->
+<section class="two-col" data-screen-label="05 Opinion & Discussion">
+  <div class="col-card left anim-up a1">
+    <div class="eyebrow">Opinion · 觀點型</div>
+    <h3>三種立場<br/>一個模板</h3>
+    <div class="steps">
+      <p><span class="sn">完全同意</span>I completely agree that...</p>
+      <p><span class="sn">完全不同意</span>I completely disagree with...</p>
+      <p><span class="sn">部分同意</span>While I agree that [A], I believe that [B].</p>
+      <p style="margin-top:18px"><span class="sn">Body 1</span>Firstly, Secondly, Finally</p>
+      <p><span class="sn">Body 2</span>Idea → Explain → Example</p>
+      <p><span class="sn">Conclusion</span>改寫立場，一句收尾</p>
+    </div>
+  </div>
+  <div class="col-card right anim-up a3">
+    <div class="eyebrow">Discussion · 討論型</div>
+    <h3>While...<br/>I believe...</h3>
+    <div class="steps">
+      <p><span class="sn">Intro</span>People have different views about... While [A] can be useful, I believe [B] is more important.</p>
+      <p style="margin-top:18px"><span class="sn">Body 1</span>On the one hand, [A方]. Idea → Explain → Example.</p>
+      <p><span class="sn">Body 2</span>On the other hand, [B方]. it is perhaps even more important to...</p>
+      <p><span class="sn">Conclusion</span>I can understand why [A], but it seems to me that [B] is more...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 PROBLEM + TWO-PART DETAIL ===== -->
+<section class="two-col" data-screen-label="06 Problem & Two-Part">
+  <div class="col-card left anim-up a1">
+    <div class="eyebrow">Problem & Solution</div>
+    <h3>原因 →<br/>方案</h3>
+    <div class="steps">
+      <p><span class="sn">Intro</span>It is true that [問題]. There are various reasons, but steps can be taken.</p>
+      <p style="margin-top:12px"><span class="sn">Body 1</span>In my opinion, three main factors are to blame.<br/>Firstly... Secondly... Finally...</p>
+      <p><span class="sn">Body 2</span>[問題] can certainly be improved.<br/>I believe... Also... At the same time...</p>
+      <p><span class="sn">Conclusion</span>[問題] will continue unless [方案].</p>
+    </div>
+  </div>
+  <div class="col-card right anim-up a3">
+    <div class="eyebrow">Two-Part Question</div>
+    <h3>一個問題<br/>一段答</h3>
+    <div class="steps">
+      <p><span class="sn">Intro</span>It is true that [背景]. In my opinion, [簡答Q1], and I would [簡答Q2].</p>
+      <p style="margin-top:12px"><span class="sn">Body 1</span>答Q1：Firstly... Secondly... Finally...<br/>For example, [具體例子].</p>
+      <p><span class="sn">Body 2</span>答Q2：Topic → Explain → Result →<br/>Alternative → Conclusion</p>
+      <p><span class="sn">Conclusion</span>[總結Q1] but [總結Q2].</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 TWO BODY TYPES ===== -->
+<section class="statement" data-screen-label="07 Body Types">
+  <div class="anim-up a1">
+    <span class="label">兩種 Body 寫法 · 核心武器</span>
+    <blockquote>列舉型 vs<br/>展開型</blockquote>
+  </div>
+  <div class="attrib anim-up a3">
+    <div>
+      <div class="name">A: Firstly, Secondly, Finally</div>
+      <div>三個獨立原因 · 不要兩個Body都用同一種</div>
+    </div>
+    <div>
+      <div class="name">B: Idea → Explain → Example</div>
+      <div>一個核心觀點深入展開 · 加具體例子</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 TASK 1 CORE: 1-2-5-5 ===== -->
+<section class="statement" data-screen-label="08 Task 1 Core">
+  <div class="anim-up a1">
+    <span class="label">Task 1 · 所有圖型通用骨架</span>
+    <blockquote>1 · 2 · 5 · 5</blockquote>
+  </div>
+  <div class="attrib anim-up a3">
+    <div>
+      <div class="name">Intro 1 句 + Overview 2 句 + Detail 5 句 + Detail 5 句</div>
+      <div>~13 句 · 160-200 字 · 20 分鐘 · 永不寫Conclusion · 永不給Opinion</div>
+    </div>
+    <div>改寫→宏觀趨勢(不寫數字)→Detail1→Detail2</div>
+  </div>
+</section>
+
+<!-- ===== 09 SIX CHART TYPES ===== -->
+<section class="framework" data-screen-label="09 Task 1 Types">
+  <div class="head">
+    <span class="label anim-up a1">Task 1 · 六圖型</span>
+    <span class="label anim-up a2">Intro 永遠一句話</span>
+  </div>
+  <h2 class="anim-up a2">Overview<br/>絕不寫數字.</h2>
+  <div class="flow">
+    <div class="step fill anim-up a3">
+      <div class="num">01</div>
+      <h3>Line<br/>Graph</h3>
+      <p>趨勢動詞：rise, fall, peak at, fluctuate, overtake, remain stable</p>
+      <div class="marker"><span>時間變化</span><span>比較趨勢</span></div>
+    </div>
+    <div class="step pinkfill anim-up a4">
+      <div class="num">02</div>
+      <h3>Bar<br/>Chart</h3>
+      <p>比較詞：more than, the highest, while, by contrast, significantly</p>
+      <div class="marker"><span>有/無時間軸</span><span>比較大小</span></div>
+    </div>
+    <div class="step anim-up a5">
+      <div class="num">03 / 04</div>
+      <h3>Pie &amp;<br/>Table</h3>
+      <p>佔比詞：account for, make up, the largest proportion, respectively</p>
+      <div class="marker"><span>最大/最小</span><span>8-10個數字</span></div>
+    </div>
+    <div class="step anim-up a6">
+      <div class="num">05 / 06</div>
+      <h3>Process<br/>&amp; Map</h3>
+      <p>被動語態：is mixed, is heated, was built, was replaced by</p>
+      <div class="marker"><span>步驟/方位詞</span><span>全部被動</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 INTRO + CONCLUSION PATTERNS ===== -->
+<section class="table-slide" data-screen-label="10 Patterns">
+  <h2 class="anim-up a1">Introduction &amp; Conclusion<br/>萬用句型.</h2>
+  <div class="label-row anim-up a2">10 種開頭 + 4 種結尾</div>
+  <table class="big-table anim-up a3">
+    <tr><th>題型</th><th>Introduction 句式（第2句 = 立場）</th><th>Conclusion（1句）</th></tr>
+    <tr>
+      <td>Opinion<br/><span class="highlight">完全同意</span></td>
+      <td>It is sometimes argued that [題目]. <span class="highlight">I completely agree</span> that...</td>
+      <td>In conclusion, I strongly believe that [改寫立場].</td>
+    </tr>
+    <tr>
+      <td>Opinion<br/><span class="highlight">部分同意</span></td>
+      <td>It is sometimes argued that [題目]. <span class="highlight">While I agree that</span> [A], <span class="highlight">I believe that</span> [B].</td>
+      <td>In conclusion, while [承認A], I believe that [重申B].</td>
+    </tr>
+    <tr>
+      <td><span class="highlight">Discussion</span></td>
+      <td>People have different views about [話題]. <span class="highlight">While</span> [A] can be useful, <span class="highlight">I believe that</span> [B] is more important.</td>
+      <td>In conclusion, I can understand why [A], but it seems to me that [B] is more...</td>
+    </tr>
+    <tr>
+      <td><span class="highlight">Problem</span></td>
+      <td>It is true that [問題]. <span class="highlight">There are various reasons</span> for this, but <span class="highlight">steps can be taken</span> to address this issue.</td>
+      <td>In conclusion, [問題] will continue unless [總結方案].</td>
+    </tr>
+    <tr>
+      <td><span class="highlight">Two-Part</span></td>
+      <td>It is true that [背景]. <span class="highlight">In my opinion</span>, [簡答Q1], and I would [簡答Q2].</td>
+      <td>In conclusion, [總結Q1] but [總結Q2].</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ===== 11 MAP THREE SUBTYPES ===== -->
+<section class="framework" data-screen-label="11 Map">
+  <div class="head">
+    <span class="label anim-up a1">Task 1 · 地圖題專題</span>
+    <span class="label anim-up a2">先判斷子類型</span>
+  </div>
+  <h2 class="anim-up a2">三種地圖<br/>一套框架.</h2>
+  <div class="flow col3">
+    <div class="step fill anim-up a3">
+      <div class="num">Type A</div>
+      <h3>Development</h3>
+      <p>一個地方隨時間擴張<br/>多個年份階段</p>
+      <p style="margin-top:12px">grew, expanded, development took place, covered a small area</p>
+      <div class="marker"><span>過去式</span><span>時間順序</span></div>
+    </div>
+    <div class="step pinkfill anim-up a4">
+      <div class="num">Type B</div>
+      <h3>Before / After</h3>
+      <p>兩張圖 改造前後<br/>同一地點的變化</p>
+      <p style="margin-top:12px">will no longer be, will be replaced with, will be installed, will be achieved by</p>
+      <div class="marker"><span>現在+將來式</span><span>主變化→次變化</span></div>
+    </div>
+    <div class="step anim-up a5">
+      <div class="num">Type C</div>
+      <h3>Location</h3>
+      <p>一張圖 S1 vs S2<br/>比較兩個選址</p>
+      <p style="margin-top:12px">the main difference is that, whereas, both sites, by contrast</p>
+      <div class="marker"><span>現在式</span><span>S1→S2→對比</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12 MAP VOCABULARY ===== -->
+<section class="table-slide" data-screen-label="12 Map Vocab">
+  <h2 class="anim-up a1">地圖題通用詞彙.</h2>
+  <div class="label-row anim-up a2">三種類型共用</div>
+  <table class="big-table anim-up a3">
+    <tr><th>功能</th><th>詞 / 短語</th></tr>
+    <tr><td>方位</td><td>in the north / south / east / west, in the centre, to the north of, next to, adjacent to, in the corner of, surrounding, alongside</td></tr>
+    <tr><td>新建</td><td>was built / constructed / added / opened, will be installed / developed / laid</td></tr>
+    <tr><td>拆除</td><td>was demolished / removed / knocked down, will no longer be</td></tr>
+    <tr><td>改造</td><td>was replaced by, was converted into, was redeveloped, was turned into</td></tr>
+    <tr><td>擴張</td><td>grew, expanded, was extended / enlarged, development took place</td></tr>
+    <tr><td>不變</td><td>remained unchanged, stayed the same, no changes will be made to</td></tr>
+    <tr><td>存在</td><td>is located / situated, can be seen, there is / are, covers, lies</td></tr>
+    <tr><td class="highlight">鐵律</td><td class="highlight">全部被動語態 · 不要 I/we/you · 不要 opinion · 方位詞是得分點</td></tr>
+  </table>
+</section>
+
+<!-- ===== 13 EXAM TIME ===== -->
+<section class="stats" data-screen-label="13 Time">
+  <div class="head">
+    <span class="label anim-up a1">考試戰術</span>
+    <span class="label anim-up a2">時間分配</span>
+  </div>
+  <h2 class="anim-up a2">Task 2: 40 分鐘<br/>Task 1: 20 分鐘.</h2>
+  <div class="kpi-row">
+    <div class="kpi anim-up a3">
+      <span class="tag">Task 2 · Plan</span>
+      <span class="big">5<span class="unit">min</span></span>
+      <p class="desc">審題＋計劃（最重要！想好兩個Body各寫什麼）</p>
+    </div>
+    <div class="kpi anim-up a4">
+      <span class="tag">Task 2 · Write</span>
+      <span class="big">30<span class="unit">min</span></span>
+      <p class="desc">Intro(5) → Body1(10) → Body2(10) → Conclusion(5)</p>
+    </div>
+    <div class="kpi anim-up a5">
+      <span class="tag">Task 2 · Check</span>
+      <span class="big">5<span class="unit">min</span></span>
+      <p class="desc">拼寫、文法、時態一致性</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 14 TASK 1 TIME ===== -->
+<section class="stats" data-screen-label="14 Task1 Time">
+  <div class="head">
+    <span class="label anim-up a1">Task 1 時間分配</span>
+    <span class="label anim-up a2">20 分鐘</span>
+  </div>
+  <h2 class="anim-up a2">3 + 2 + 10 + 5<br/>分鐘.</h2>
+  <div class="kpi-row">
+    <div class="kpi anim-up a3">
+      <span class="tag">Plan</span>
+      <span class="big">3<span class="unit">min</span></span>
+      <p class="desc">審題＋決定Overview兩個要點</p>
+    </div>
+    <div class="kpi anim-up a4">
+      <span class="tag">Intro+Overview</span>
+      <span class="big">2<span class="unit">min</span></span>
+      <p class="desc">Intro(1句) + Overview(2句)</p>
+    </div>
+    <div class="kpi anim-up a5">
+      <span class="tag">Details+Check</span>
+      <span class="big">15<span class="unit">min</span></span>
+      <p class="desc">Detail1(7) + Detail2(6) + Check(2)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 15 MNEMONICS ===== -->
+<section class="mnemonic" data-screen-label="15 Mnemonics">
+  <div class="topbar">
+    <span class="label anim-up a1">口訣記憶</span>
+    <span class="label anim-up a2">考場上直接回憶</span>
+  </div>
+  <h2 class="anim-up a2">記住這兩套.</h2>
+  <div class="grid-cols">
+    <div class="anim-up a3">
+      <h4>Task 2 六句訣</h4>
+      <p class="chant">二五五一記心中<br/>一看題尾定類型<br/>二要改寫不囉嗦<br/>三先計劃再動筆<br/>四不裝逼用難詞<br/>五要例子不空洞</p>
+    </div>
+    <div class="anim-up a4">
+      <h4>Task 1 五句訣</h4>
+      <p class="chant">一二五五骨架穩<br/>概覽不說數字先<br/>比較才是得分點<br/>八九數字就夠了<br/>無結論也無觀點</p>
+    </div>
+    <div class="anim-up a5">
+      <h4>地圖題 五句訣</h4>
+      <p class="chant">全部被動語態寫<br/>方位詞是得分點<br/>時態跟著子類型<br/>不要你我他意見<br/>三種模板先判斷</p>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<script>
+/* Trigger animations on each slide change (deck-stage.js hides via visibility, not .visible class) */
+(function() {
+  const stage = document.querySelector('deck-stage');
+  if (!stage) return;
+  const replayAnimation = (el) => {
+    el.style.animation = 'none';
+    el.offsetHeight; // force reflow
+    el.style.animation = '';
+  };
+  stage.addEventListener('slidechange', (e) => {
+    const slide = e.detail.slide;
+    if (!slide) return;
+    slide.querySelectorAll('.anim-up, .anim-scale').forEach(replayAnimation);
+  });
+  /* Also trigger on first slide on load */
+  const first = stage.querySelector('section[data-deck-active]');
+  if (first) {
+    first.querySelectorAll('.anim-up, .anim-scale').forEach(replayAnimation);
+  }
+})();
+</script>
+
+</body>
+</html>
